@@ -37,10 +37,10 @@ query($login: String!) {
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 THEMES = {
-    "light": dict(bg="#f3f6fd", ink="#17256b", sub="#4a5578", empty="#dbe3f7",
+    "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", sub="#59636e", empty="#eaeef2",
                   bars=["#74a9e6", "#1971c2", "#7048e8", "#e8590c"],
                   names=["#1971c2", "#2b8a3e", "#c2410c", "#7048e8"]),
-    "dark": dict(bg="#111a3a", ink="#eef2ff", sub="#b3bfe3", empty="#22305f",
+    "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", sub="#9198a1", empty="#1c2128",
                  bars=["#3b6fb5", "#4dabf7", "#9775fa", "#ff922b"],
                  names=["#4dabf7", "#51cf66", "#ff922b", "#b197fc"]),
 }
@@ -68,12 +68,13 @@ def shade(color, factor):
     return "#" + "".join(f"{int(int(color[i:i + 2], 16) * factor):02x}" for i in (1, 3, 5))
 
 
-def document(width, height, title, description, css, body, background):
+def document(width, height, title, description, css, body, theme):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
             f'height="{height}" role="img" aria-labelledby="t d" font-family="{SANS}">'
             f'<title id="t">{escape(title)}</title><desc id="d">{escape(description)}</desc>'
             f'<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
-            f'<rect width="{width}" height="{height}" rx="12" fill="{background}"/>{body}</svg>')
+            f'<rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="11" fill="{theme["bg"]}" '
+            f'stroke="{theme["edge"]}" stroke-width="1.5"/>{body}</svg>')
 
 
 def day_label(date):
@@ -128,7 +129,7 @@ def skyline(calendar, theme):
            "animation-delay:calc(var(--w)*35ms)}"
            "@keyframes g{0%{transform:scaleY(0)}6%,94%{transform:scaleY(1)}100%{transform:scaleY(0)}}")
     return document(1000, 430, "Contribution skyline",
-                    f"{total} contributions in the last year. {summary}", css, head + body, theme["bg"])
+                    f"{total} contributions in the last year. {summary}", css, head + body, theme)
 
 
 def latest_work(repositories, theme):
@@ -158,7 +159,7 @@ def latest_work(repositories, theme):
     css += "@keyframes o{50%{opacity:0}}.o{animation:o 1.1s steps(1) infinite}"
     body += f'<rect class="o" x="40" y="{y}" width="11" height="4" fill="{theme["ink"]}"/>'
     description = "; ".join(f"{name}: {message}" for name, message, _ in rows)
-    return document(1000, height, "Latest work", description, css, body, theme["bg"])
+    return document(1000, height, "Latest work", description, css, body, theme)
 
 
 def main():
