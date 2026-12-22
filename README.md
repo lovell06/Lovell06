@@ -90,6 +90,15 @@ Each decision solves one problem and creates another. Open one to see both.
 - **[Fast Food Ordering System](https://github.com/lovell06/FastFoodOrderingSystem).** I built accounts and authentication as one deployable application, and wrote the mediator and its logging, transaction and caching decorators by hand.
 - **[Vendora](https://github.com/lovell06/Vendora).** I gave each service its own database, and used messages to keep the services consistent.
 
+## How I learn something new
+
+When a topic is new to me, I work through four steps. The strip below follows one topic, the outbox pattern, from my first version to Vendora.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/learning-dark.svg">
+  <img src="assets/learning-light.svg" width="100%" alt="Four steps in a loop, shown with one example: sending events reliably. Code: write a small version by hand first; I added an outbox table to one small app. Understand: ask why it works and when it breaks; what if an event arrives twice? Build: put the answer into a real project; Vendora uses an outbox, RabbitMQ and an inbox. Improve: find what it costs, then simplify; three outbox copies became one library. Each answer raises the next question.">
+</picture>
+
 ## Team projects
 
 | Project | What I built |
