@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Trần Nguyễn Xuân Sơn. Software engineer in training, working toward solution architecture.">
+<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture.">
 
 <p>
   <a href="https://linkedin.com/in/son-tran-226494405"><img src="assets/button-linkedin.svg" alt="LinkedIn"></a>
