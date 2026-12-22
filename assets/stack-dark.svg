@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 586" width="1000" height="586" role="img" aria-labelledby="ti de" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><title id="ti">Technology stack</title><desc id="de">Languages: C#, C++, JavaScript; Back end: ASP.NET Core, EF Core, MediatR, YARP; Data: PostgreSQL, Redis; Messaging: RabbitMQ; DevOps: Docker, GitHub Actions, Nginx, Linux</desc><style>
-  /* 14 cards × 2.5s. Each turn ends before the next 7.143% boundary. */
+  /* Start the next card during the fade. Each turn lasts 2.45s, spaced 1.8s apart. */
   .tech, .e {
-    --slot: 2.5s;
+    --slot: 1.8s;
     animation-duration: calc(14 * var(--slot));
     animation-delay: calc(var(--i) * var(--slot));
     animation-timing-function: cubic-bezier(.38,0,.32,1);
@@ -14,35 +14,35 @@
   .e2 { animation-name: middle; }
   .e3 { animation-name: outer; }
 
-  /* Lift and glow together, reaching full height and light at 630ms. Cushion the landing, rebound once, then rest for 50ms. */
+  /* Keep the 630ms lift and let the landing finish as the next card peaks. */
   @keyframes lift {
     0% { transform: translateY(0); }
-    1.8% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.35,0,.45,1); }
-    2.9%, 5.35% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-    6.25% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.35,0,.32,1); }
-    6.61% { transform: translateY(-1.1px); animation-timing-function: cubic-bezier(.45,0,.43,1); }
-    7%, 100% { transform: translateY(0); }
+    2.5% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.35,0,.45,1); }
+    4.03%, 7.43% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+    8.68% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.35,0,.32,1); }
+    9.18% { transform: translateY(-1.1px); animation-timing-function: cubic-bezier(.45,0,.43,1); }
+    9.72%, 100% { transform: translateY(0); }
   }
 
-  /* Ease the inner ring out first. All three share the same start and peak. */
+  /* Crossfade the faces over one lift. The rings retract from outside in. */
   @keyframes face {
-    0%, 6.6%, 100% { opacity: 0; }
-    1.8%, 5% { opacity: 1; }
+    0%, 9.64286%, 100% { opacity: 0; }
+    2.5%, 7.14286% { opacity: 1; }
   }
   @keyframes inner {
     0% { opacity: 0; transform: scale(.9412,.8958); animation-timing-function: cubic-bezier(.23,0,.24,1); }
-    6.6%, 100% { opacity: 0; transform: scale(.9412,.8958); }
-    1.8%, 5.6% { opacity: 1; transform: scale(1); }
+    2.5%, 7.78% { opacity: 1; transform: scale(1); }
+    9.17%, 100% { opacity: 0; transform: scale(.9412,.8958); }
   }
   @keyframes middle {
     0% { opacity: 0; transform: scale(.9444,.9057); animation-timing-function: cubic-bezier(.40,0,.33,1); }
-    6.3%, 100% { opacity: 0; transform: scale(.9444,.9057); }
-    1.8%, 5.3% { opacity: 1; transform: scale(1); }
+    2.5%, 7.36% { opacity: 1; transform: scale(1); }
+    8.75%, 100% { opacity: 0; transform: scale(.9444,.9057); }
   }
   @keyframes outer {
     0% { opacity: 0; transform: scale(.9375,.8983); animation-timing-function: cubic-bezier(.59,0,.48,1); }
-    6%, 100% { opacity: 0; transform: scale(.9375,.8983); }
-    1.8%, 5% { opacity: 1; transform: scale(1); }
+    2.5%, 6.94% { opacity: 1; transform: scale(1); }
+    8.33%, 100% { opacity: 0; transform: scale(.9375,.8983); }
   }
   @media (prefers-reduced-motion: reduce) {
     .tech, .e { animation: none; }
