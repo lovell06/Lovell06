@@ -1,0 +1,40 @@
+name: Update live widgets
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 03:17 in Vietnam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/live_widgets.py
+      - .github/workflows/live-widgets.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-widgets
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draw widgets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/live_widgets.py "${{ github.repository_owner }}" "$RUNNER_TEMP/widgets"
+
+      # The images live alone on the "output" branch, so main keeps a clean history.
+      - name: Publish to the output branch
+        run: |
+          git switch --orphan output
+          cp "$RUNNER_TEMP"/widgets/*.svg .
+          git add -- *.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update live widgets"
+          git push --force origin output
