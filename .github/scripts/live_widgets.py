@@ -37,12 +37,14 @@ query($login: String!) {
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 THEMES = {
-    "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", sub="#59636e", empty="#eaeef2",
+    "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", sub="#59636e", empty="#e6ebfa",
                   bars=["#74a9e6", "#1971c2", "#7048e8", "#e8590c"],
-                  names=["#1971c2", "#2b8a3e", "#c2410c", "#7048e8"]),
-    "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", sub="#9198a1", empty="#1c2128",
+                  names=["#1864ab", "#237032", "#b03a0b", "#6236d9"],
+                  cards=["#d0e8ff", "#d3f4d9", "#ffe3c2", "#e5dbff"]),
+    "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", sub="#9198a1", empty="#1a2342",
                  bars=["#3b6fb5", "#4dabf7", "#9775fa", "#ff922b"],
-                 names=["#4dabf7", "#51cf66", "#ff922b", "#b197fc"]),
+                 names=["#74c0fc", "#69db7c", "#ffa94d", "#b197fc"],
+                 cards=["#123456", "#17401f", "#4a2b10", "#2f2456"]),
 }
 
 
@@ -140,22 +142,23 @@ def latest_work(repositories, theme):
         if repo["name"] not in HIDDEN and commit.get("messageHeadline"):
             rows.append((repo["name"], commit["messageHeadline"], commit["committedDate"]))
     rows = sorted(rows, key=lambda row: row[2], reverse=True)[:MAX_REPOS]
-    height = 100 + 62 * len(rows)
+    height = 100 + 74 * len(rows)
     body = text(40, 50, "Latest commit in each project", 24, theme["ink"], 700)
     css = ""
     for i, (name, message, date) in enumerate(rows):
-        y = 94 + i * 62
+        y = 102 + i * 74
         message = message if len(message) <= 72 else message[:71].rstrip() + "…"
         when = dt.datetime.fromisoformat(date.replace("Z", "+00:00"))
         color = theme["names"][i % 4]
         start, end = i * 5, 5 + i * 5
         css += f"@keyframes k{i}{{0%,{start}%{{width:0}}{end}%,96%{{width:920px}}100%{{width:0}}}}"
-        body += (f'<clipPath id="c{i}"><rect x="40" y="{y - 22}" width="920" height="56" '
+        body += (f'<rect x="40" y="{y - 26}" width="920" height="64" rx="8" fill="{theme["cards"][i % 4]}"/>'
+                 f'<clipPath id="c{i}"><rect x="40" y="{y - 26}" width="920" height="64" '
                  f'style="animation:k{i} 18s steps(40) infinite"/></clipPath><g clip-path="url(#c{i})">'
-                 + text(40, y, name, 19, color, 700)
-                 + text(960, y, f"{day_label(when.date())} {when.year}", 16, theme["sub"], anchor="end")
-                 + text(40, y + 26, message, 17, theme["ink"], extra=f'font-family="{MONO}"') + "</g>")
-    y = 94 + len(rows) * 62 - 16
+                 + text(58, y, name, 19, color, 700)
+                 + text(942, y, f"{day_label(when.date())} {when.year}", 16, theme["ink"], anchor="end")
+                 + text(58, y + 25, message, 17, theme["ink"], extra=f'font-family="{MONO}"') + "</g>")
+    y = 102 + len(rows) * 74 - 22
     css += "@keyframes o{50%{opacity:0}}.o{animation:o 1.1s steps(1) infinite}"
     body += f'<rect class="o" x="40" y="{y}" width="11" height="4" fill="{theme["ink"]}"/>'
     description = "; ".join(f"{name}: {message}" for name, message, _ in rows)
