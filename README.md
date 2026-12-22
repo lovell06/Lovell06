@@ -11,6 +11,15 @@ I build back-end systems in C# and ASP.NET Core. When I learn a tool, I ask why 
 
 I am in my third year of Information Technology at Ho Chi Minh City University of Education (HCMUE), Vietnam.
 
+## Technology
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Languages: C#, C++, JavaScript. Back end: ASP.NET Core, EF Core, MediatR, YARP. Data: PostgreSQL, Redis. Messaging: RabbitMQ. DevOps: Docker, GitHub Actions, Nginx, Linux.">
+</picture>
+
+**Where I use them.** [Vendora](https://github.com/lovell06/Vendora) uses C#, Docker, and every tool in the back-end, data and messaging groups. The [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) uses JavaScript, Docker, GitHub Actions and Nginx. [Flight Manager](https://github.com/lovell06/Flight-Manager) uses C++.
+
 ## Main project: Vendora
 
 [Vendora](https://github.com/lovell06/Vendora) is an online store that I have designed and built alone since August 2026. Behind its Blazor storefront, an API gateway leads to five services. In each service, the Domain project references no database, message broker or web framework.
@@ -81,6 +90,14 @@ Each decision solves one problem and creates another. Open one to see both.
 - **[Fast Food Ordering System](https://github.com/lovell06/FastFoodOrderingSystem).** I built accounts and authentication as one deployable application, and wrote the mediator and its logging, transaction and caching decorators by hand.
 - **[Vendora](https://github.com/lovell06/Vendora).** I gave each service its own database, and used messages to keep the services consistent.
 
+## Team projects
+
+| Project | What I built |
+| :--- | :--- |
+| [CampusMate](https://github.com/quocthai07/campusmate), a study planner | The ASP.NET Core back-end structure, JWT registration and login, and the task module |
+| [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management) | Authentication, inventory transactions, and the Docker setup |
+| [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) | The Round Robin scheduler, the unit tests, and the Docker and GitHub Actions pipeline |
+
 ## Activity
 
 <picture>
@@ -94,23 +111,6 @@ Each decision solves one problem and creates another. Open one to see both.
 </picture>
 
 <sub>A <a href="https://github.com/lovell06/Lovell06/blob/main/.github/workflows/live-widgets.yml">GitHub Actions workflow</a> redraws both images once a day.</sub>
-
-## Technology
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" width="100%" alt="Languages: C#, C++, JavaScript. Back end: ASP.NET Core, EF Core, MediatR, YARP. Data: PostgreSQL, Redis. Messaging: RabbitMQ. DevOps: Docker, GitHub Actions, Nginx, Linux.">
-</picture>
-
-**Where I use them.** Vendora uses C#, Docker, and every tool in the back-end, data and messaging groups. The CPU Scheduling Simulator uses JavaScript, Docker, GitHub Actions and Nginx. Flight Manager uses C++.
-
-## Team projects
-
-| Project | What I built |
-| :--- | :--- |
-| [CampusMate](https://github.com/quocthai07/campusmate), a study planner | The ASP.NET Core back-end structure, JWT registration and login, and the task module |
-| [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management) | Authentication, inventory transactions, and the Docker setup |
-| [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) | The Round Robin scheduler, the unit tests, and the Docker and GitHub Actions pipeline |
 
 <br>
 
