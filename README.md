@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. Think like a programmer, solve like an engineer. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. Think like a programmer, solve like an engineer. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward."></picture>
 
 <p align="center">
   <a href="mailto:sontnx06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="78" alt="Email: sontnx06@gmail.com" title="sontnx06@gmail.com"></picture></a>
