@@ -1,9 +1,10 @@
 <img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. Think like a programmer, solve like an engineer. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
 
-<p>
-  <a href="https://linkedin.com/in/son-tran-226494405"><img src="assets/button-linkedin.svg" alt="LinkedIn"></a>
-  <a href="https://leetcode.com/u/lovell06"><img src="assets/button-leetcode.svg" alt="LeetCode"></a>
-  <a href="https://github.com/lovell06/Vendora"><img src="assets/button-vendora.svg" alt="Vendora source code"></a>
+<p align="center">
+  <a href="mailto:sontnx06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="78" alt="Email: sontnx06@gmail.com" title="sontnx06@gmail.com"></picture></a>
+  <a href="https://linkedin.com/in/son-tran-226494405"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="78" alt="LinkedIn"></picture></a>
+  <a href="https://leetcode.com/u/lovell06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-leetcode-dark.svg"><img src="assets/link-leetcode-light.svg" width="78" alt="LeetCode"></picture></a>
+  <a href="https://fb.com/lovell.06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-facebook-dark.svg"><img src="assets/link-facebook-light.svg" width="78" alt="Facebook"></picture></a>
 </p>
 
 I build back-end systems in C# and ASP.NET Core. When I learn a tool, I ask why it works, not only how to use it. I want to become a solution architect, so I write down what each design choice costs.
