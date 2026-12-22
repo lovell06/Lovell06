@@ -96,8 +96,10 @@ Open a decision to see its reason and its cost.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" width="100%" alt="Services and data: C#, .NET, PostgreSQL, Redis, RabbitMQ. Delivery: Docker, GitHub Actions, Nginx, Linux. Coursework: C++, JavaScript, React.">
+  <img src="assets/stack-light.svg" width="100%" alt="Languages: C#, C++, JavaScript. Back end: ASP.NET Core, EF Core, MediatR, YARP. Data: PostgreSQL, Redis. Messaging: RabbitMQ. DevOps: Docker, GitHub Actions, Nginx, Linux.">
 </picture>
+
+**Where I use them.** Vendora uses C#, the whole back-end, data and messaging groups, and Docker. The CPU Scheduling Simulator uses JavaScript, Docker, GitHub Actions and Nginx. Flight Manager uses C++.
 
 ## Team projects
 
