@@ -1,1 +1,227 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="ti de" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><title id="ti">Vendora architecture</title><desc id="de">Clients reach five services through one API gateway. Each service owns a database. Ordering calls Catalog, Inventory and Cart over HTTP. RabbitMQ carries variant added from Catalog to Inventory, order placed from Ordering to Cart, order cancelled from Ordering to Inventory, and customer registered from Identity to Cart.</desc><style>.p{fill:none;stroke-linecap:round;stroke-width:11;stroke-dasharray:0 200;animation:f 5s linear infinite}@keyframes f{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}</style><rect x=".75" y=".75" width="998.5" height="638.5" rx="11" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/><rect x="270" y="24" width="210" height="46" rx="6" fill="#c9f2f5" stroke="#0c8599" stroke-width="1.500"/><text x="375" y="53" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">Blazor storefront</text><rect x="520" y="24" width="210" height="46" rx="6" fill="#c9f2f5" stroke="#0c8599" stroke-width="1.500"/><text x="625" y="53" font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">HTTP client</text><path d="M375 70L375 94" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M369 92h12l-6 10z" fill="#8b949e"/><path d="M625 70L625 94" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M619 92h12l-6 10z" fill="#8b949e"/><rect x="40" y="102" width="920" height="58" rx="6" fill="#17256b" /><text x="60" y="138" font-size="21" font-weight="700" fill="#ffffff" text-anchor="start">API gateway</text><text x="940" y="137" font-size="18" font-weight="400" fill="#ffffff" text-anchor="end">Routes with YARP, verifies tokens, rejects revoked ones</text><path d="M124 160L124 186" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M118 184h12l-6 10z" fill="#8b949e"/><rect x="40" y="194" width="168" height="150" rx="6" fill="#e5dbff" stroke="#7048e8" stroke-width="2"/><path d="M40 232V200a6 6 0 0 1 6-6h156a6 6 0 0 1 6 6v32z" fill="#7048e8"/><text x="124" y="220" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Identity</text><text x="124" y="257" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Accounts,</text><text x="124" y="278" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">sign-in, tokens</text><path d="M52 292H196" stroke="#7048e8" stroke-opacity=".45"/><g fill="none" stroke="#7048e8" stroke-width="2"><ellipse cx="68" cy="309" rx="10" ry="4"/><path d="M58 309v17c0 2.200 4.500 4 10 4s10-1.800 10-4v-17"/></g><text x="86" y="325" font-size="16" font-weight="400" fill="#4b5563" text-anchor="start">own database</text><path d="M312 160L312 186" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M306 184h12l-6 10z" fill="#8b949e"/><rect x="228" y="194" width="168" height="150" rx="6" fill="#ffe3c2" stroke="#e8590c" stroke-width="2"/><path d="M228 232V200a6 6 0 0 1 6-6h156a6 6 0 0 1 6 6v32z" fill="#e8590c"/><text x="312" y="220" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Catalog</text><text x="312" y="257" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Products,</text><text x="312" y="278" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">variants, images</text><path d="M240 292H384" stroke="#e8590c" stroke-opacity=".45"/><g fill="none" stroke="#e8590c" stroke-width="2"><ellipse cx="256" cy="309" rx="10" ry="4"/><path d="M246 309v17c0 2.200 4.500 4 10 4s10-1.800 10-4v-17"/></g><text x="274" y="325" font-size="16" font-weight="400" fill="#4b5563" text-anchor="start">own database</text><path d="M500 160L500 186" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M494 184h12l-6 10z" fill="#8b949e"/><rect x="416" y="194" width="168" height="150" rx="6" fill="#d3f4d9" stroke="#2b8a3e" stroke-width="2"/><path d="M416 232V200a6 6 0 0 1 6-6h156a6 6 0 0 1 6 6v32z" fill="#2b8a3e"/><text x="500" y="220" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Inventory</text><text x="500" y="257" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Stock and</text><text x="500" y="278" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">reservations</text><path d="M428 292H572" stroke="#2b8a3e" stroke-opacity=".45"/><g fill="none" stroke="#2b8a3e" stroke-width="2"><ellipse cx="444" cy="309" rx="10" ry="4"/><path d="M434 309v17c0 2.200 4.500 4 10 4s10-1.800 10-4v-17"/></g><text x="462" y="325" font-size="16" font-weight="400" fill="#4b5563" text-anchor="start">own database</text><path d="M688 160L688 186" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M682 184h12l-6 10z" fill="#8b949e"/><rect x="604" y="194" width="168" height="150" rx="6" fill="#ffdce9" stroke="#c2255c" stroke-width="2"/><path d="M604 232V200a6 6 0 0 1 6-6h156a6 6 0 0 1 6 6v32z" fill="#c2255c"/><text x="688" y="220" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Cart</text><text x="688" y="257" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Items before</text><text x="688" y="278" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">checkout</text><path d="M616 292H760" stroke="#c2255c" stroke-opacity=".45"/><g fill="none" stroke="#c2255c" stroke-width="2"><ellipse cx="632" cy="309" rx="10" ry="4"/><path d="M622 309v17c0 2.200 4.500 4 10 4s10-1.800 10-4v-17"/></g><text x="650" y="325" font-size="16" font-weight="400" fill="#4b5563" text-anchor="start">own database</text><path d="M876 160L876 186" stroke="#8b949e" stroke-width="2" fill="none" /><path d="M870 184h12l-6 10z" fill="#8b949e"/><rect x="792" y="194" width="168" height="150" rx="6" fill="#d0e8ff" stroke="#1971c2" stroke-width="2"/><path d="M792 232V200a6 6 0 0 1 6-6h156a6 6 0 0 1 6 6v32z" fill="#1971c2"/><text x="876" y="220" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Ordering</text><text x="876" y="257" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">Order</text><text x="876" y="278" font-size="17" font-weight="400" fill="#1f2328" text-anchor="middle">life cycle</text><path d="M804 292H948" stroke="#1971c2" stroke-opacity=".45"/><g fill="none" stroke="#1971c2" stroke-width="2"><ellipse cx="820" cy="309" rx="10" ry="4"/><path d="M810 309v17c0 2.200 4.500 4 10 4s10-1.800 10-4v-17"/></g><text x="838" y="325" font-size="16" font-weight="400" fill="#4b5563" text-anchor="start">own database</text><path d="M832 344V378H342" fill="none" stroke="#59636e" stroke-width="2" stroke-dasharray="7 5"/><path d="M342 378L342 354" stroke="#59636e" stroke-width="2" fill="none" stroke-dasharray="7 5"/><path d="M336 356h12l-6 -10z" fill="#59636e"/><path d="M500 378L500 354" stroke="#59636e" stroke-width="2" fill="none" stroke-dasharray="7 5"/><path d="M494 356h12l-6 -10z" fill="#59636e"/><path d="M688 378L688 354" stroke="#59636e" stroke-width="2" fill="none" stroke-dasharray="7 5"/><path d="M682 356h12l-6 -10z" fill="#59636e"/><rect x="40" y="408" width="920" height="168" rx="6" fill="#e4eaff" stroke="#17256b" stroke-width="1.500"/><text x="60" y="558" font-size="21" font-weight="700" fill="#1f2328" text-anchor="start">RabbitMQ</text><text x="172" y="557" font-size="17" font-weight="400" fill="#4b5563" text-anchor="start">events pass through an outbox and an inbox table</text><path d="M312 346V442H460V356" fill="none" stroke="#e8590c" stroke-width="2.500" stroke-linejoin="round"/><path d="M453 357h14l-7-11z" fill="#e8590c"/><path class="p" pathLength="100" d="M312 346V442H460V356" stroke="#e8590c"/><text x="391" y="434" font-size="16" font-weight="500" fill="#1f2328" text-anchor="middle">variant added</text><path d="M876 346V442H728V356" fill="none" stroke="#1971c2" stroke-width="2.500" stroke-linejoin="round"/><path d="M721 357h14l-7-11z" fill="#1971c2"/><path class="p" pathLength="100" d="M876 346V442H728V356" stroke="#1971c2"/><text x="802" y="434" font-size="16" font-weight="500" fill="#1f2328" text-anchor="middle">order placed</text><path d="M916 346V480H540V356" fill="none" stroke="#1971c2" stroke-width="2.500" stroke-linejoin="round"/><path d="M533 357h14l-7-11z" fill="#1971c2"/><path class="p" pathLength="100" d="M916 346V480H540V356" stroke="#1971c2"/><text x="800" y="472" font-size="16" font-weight="500" fill="#1f2328" text-anchor="middle">order cancelled</text><path d="M124 346V518H648V356" fill="none" stroke="#7048e8" stroke-width="2.500" stroke-linejoin="round"/><path d="M641 357h14l-7-11z" fill="#7048e8"/><path class="p" pathLength="100" d="M124 346V518H648V356" stroke="#7048e8"/><text x="340" y="510" font-size="16" font-weight="500" fill="#1f2328" text-anchor="middle">customer registered</text><path d="M60 607h44" stroke="#1971c2" stroke-width="2.500"/><text x="114" y="613" font-size="16" font-weight="400" fill="#59636e" text-anchor="start">Asynchronous event, coloured by publisher</text><path d="M520 607h44" stroke="#59636e" stroke-width="2" stroke-dasharray="7 5"/><text x="574" y="613" font-size="16" font-weight="400" fill="#59636e" text-anchor="start">HTTP calls made while placing an order</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 662" width="1000" height="662" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><title id="t">Vendora architecture</title><desc id="d">Clients reach five services through one API gateway. Each service owns a database. Ordering calls Catalog, Inventory and Cart over HTTP. RabbitMQ carries variant added from Catalog to Inventory, order placed from Ordering to Cart, order cancelled from Ordering to Inventory, and customer registered from Identity to Cart.</desc><style>
+svg { --cycle:16s }
+.packet,.ring,.activity,.symbol,.event {
+  animation-duration:var(--cycle);
+  animation-iteration-count:infinite;
+  animation-delay:var(--delay,0s);
+}
+.packet {
+  fill:none; stroke-linecap:round; stroke-width:8; stroke-dasharray:.2 120;
+  opacity:0; animation-name:route; animation-timing-function:linear;
+}
+@keyframes route {
+  0% {stroke-dashoffset:1;opacity:0}
+  1%,9% {opacity:1}
+  10%,100% {stroke-dashoffset:-100;opacity:0}
+}
+.ring,.activity {opacity:0;pointer-events:none;animation-name:signal}
+.ring {fill:none;stroke-width:3}
+@keyframes signal {0%,8%,100%{opacity:0} 2%,4%{opacity:1}}
+.symbol {transform-box:fill-box;transform-origin:center;animation-name:beat}
+@keyframes beat {0%,7%,100%{transform:scale(1)} 2%{transform:scale(1.2)}}
+.event {animation-name:highlight}
+@keyframes highlight {0%,8%,100%{fill:var(--ink)} 2%,5%{fill:var(--accent)}}
+.gateway .symbol {animation-name:gatewayBeat}
+@keyframes gatewayBeat {
+  8.125%,14.375% {transform:scale(1)} 10.125% {transform:scale(1.2)}
+  80.625%,86.875% {transform:scale(1)} 82.625% {transform:scale(1.2)}
+}
+.ordering .symbol {animation-name:orderingBeat}
+@keyframes orderingBeat {
+  18.4375%,24.6875% {transform:scale(1)} 20.4375% {transform:scale(1.2)}
+  33.4375%,39.6875% {transform:scale(1)} 35.4375% {transform:scale(1.2)}
+  45%,51.25% {transform:scale(1)} 47% {transform:scale(1.2)}
+}
+.cart .symbol {animation-name:cartBeat}
+@keyframes cartBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  45.3125%,51.5625% {transform:scale(1)} 47.3125% {transform:scale(1.2)}
+  72.8125%,79.0625% {transform:scale(1)} 74.8125% {transform:scale(1.2)}
+}
+.catalog .symbol {animation-name:catalogBeat}
+@keyframes catalogBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  53.4375%,59.6875% {transform:scale(1)} 55.4375% {transform:scale(1.2)}
+  90.625%,96.875% {transform:scale(1)} 92.625% {transform:scale(1.2)}
+}
+.inventory .symbol {animation-name:inventoryBeat}
+@keyframes inventoryBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  55.625%,61.875% {transform:scale(1)} 57.625% {transform:scale(1.2)}
+  64.375%,70.625% {transform:scale(1)} 66.375% {transform:scale(1.2)}
+}
+.broker .symbol {animation-name:brokerBeat}
+@keyframes brokerBeat {
+  39.0625%,45.3125% {transform:scale(1)} 41.0625% {transform:scale(1.2)}
+  49.375%,55.625% {transform:scale(1)} 51.375% {transform:scale(1.2)}
+  58.125%,64.375% {transform:scale(1)} 60.125% {transform:scale(1.2)}
+  66.5625%,72.8125% {transform:scale(1)} 68.5625% {transform:scale(1.2)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x=".75" y=".75" width="998.5" height="660.5" rx="11" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 0v40M0 20h40" stroke="#1f2328" stroke-opacity=".06"/></pattern></defs><rect x="2" y="2" width="996" height="658" rx="10" fill="url(#grid)"/>
+<defs><radialGradient id="gateway" cy="20%" r="95%"><stop stop-color="#435fd6"/><stop offset="1" stop-color="#20357f"/></radialGradient>
+<g id="db" fill="none" stroke-width="1.6"><ellipse rx="8" ry="3" cy="-6"/><path d="M-8 -6V6C-8 10 8 10 8 6V-6M-8 0C-8 4 8 4 8 0"/></g></defs>
+<rect x="30" y="42" width="183" height="50" rx="12" fill="#f5f7ff" stroke="#becbf6" stroke-width="1.5"/>
+<rect x="30" y="42" width="183" height="50" rx="12" class="ring" stroke="#344fc7" style="--delay:11.6s"/>
+<rect x="787" y="42" width="183" height="50" rx="12" fill="#f5f7ff" stroke="#becbf6" stroke-width="1.5"/>
+<rect x="787" y="42" width="183" height="50" rx="12" class="ring" stroke="#ac6500" style="--delay:0s"/>
+<text x="121" y="73" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle" >Blazor storefront</text>
+<text x="879" y="73" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle" >HTTP client</text>
+<rect x="270" y="24" width="460" height="86" rx="16" fill="url(#gateway)" stroke="#718bff" stroke-width="1.5"/>
+<rect x="270" y="24" width="460" height="86" rx="16" class="ring" stroke="#ac6500" style="--delay:1.3s"/>
+<rect x="270" y="24" width="460" height="86" rx="16" class="ring" stroke="#ac6500" style="--delay:12.9s"/>
+<text x="500" y="60" font-size="24" fill="white" font-weight="700" text-anchor="middle" >YARP API gateway</text>
+<text x="500" y="88" font-size="17" fill="#edf1ff" font-weight="400" text-anchor="middle" >Routing · JWT validation · Revocation checks</text>
+<path d="M213 67H268" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M258 61l9 6-9 6" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M787 67H732" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M742 61l-9 6 9 6" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M500 110V140M120 170V150Q120 140 130 140H870Q880 140 880 150V170" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M310 140V170" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M500 140V170" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690 140V170" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M115 163l5 7 5-7" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="identity">
+<rect x="32" y="174" width="176" height="144" rx="12" fill="#ebe6ff" stroke="#6742c7" stroke-width="1.5"/>
+<path d="M32 228v-42q0-12 12-12h152q12 0 12 12v42Z" fill="#6742c7"/>
+<g transform="translate(58 201)">
+<g class="symbol" style="--delay:9.95s">
+<path d="M-6 -6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M-11 12v-2q0-7 11-7t11 7v2Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g>
+<text x="136" y="208" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" >Identity</text>
+<text x="120" y="253" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle" >Accounts &amp; tokens</text>
+<path d="M50 268h140" fill="none" stroke="#6742c788" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="ring" x="31" y="173" width="178" height="146" rx="13" stroke="#6742c7" style="--delay:9.95s"/>
+<g class="activity" style="--delay:9.95s"><rect x="43" y="275" width="154" height="33" rx="8" fill="#6742c7" opacity=".18"/><circle cx="65" cy="292" r="13" stroke="#6742c7" fill="none"/></g>
+<use href="#db" x="65" y="292" stroke="#6742c7"/>
+<text x="132" y="298" font-size="16" fill="#1f2328" font-weight="500" text-anchor="middle" >PostgreSQL</text>
+</g>
+<path d="M305 163l5 7 5-7" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="catalog">
+<rect x="222" y="174" width="176" height="144" rx="12" fill="#fff2c4" stroke="#936000" stroke-width="1.5"/>
+<path d="M222 228v-42q0-12 12-12h152q12 0 12 12v42Z" fill="#936000"/>
+<g transform="translate(248 201)">
+<g class="symbol" >
+<path d="M-12 -11h9v9h-9ZM3 -11h9v9H3ZM-12 3h9v9h-9ZM3 3h9v9H3Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g>
+<text x="326" y="208" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" >Catalog</text>
+<text x="310" y="253" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle" >Product variants</text>
+<path d="M240 268h140" fill="none" stroke="#93600088" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="ring" x="221" y="173" width="178" height="146" rx="13" stroke="#936000" style="--delay:4.85s"/>
+<g class="activity" style="--delay:4.85s"><rect x="233" y="275" width="154" height="33" rx="8" fill="#936000" opacity=".18"/><circle cx="255" cy="292" r="13" stroke="#936000" fill="none"/></g>
+<rect class="ring" x="221" y="173" width="178" height="146" rx="13" stroke="#936000" style="--delay:8.55s"/>
+<g class="activity" style="--delay:8.55s"><rect x="233" y="275" width="154" height="33" rx="8" fill="#936000" opacity=".18"/><circle cx="255" cy="292" r="13" stroke="#936000" fill="none"/></g>
+<rect class="ring" x="221" y="173" width="178" height="146" rx="13" stroke="#936000" style="--delay:14.5s"/>
+<g class="activity" style="--delay:14.5s"><rect x="233" y="275" width="154" height="33" rx="8" fill="#936000" opacity=".18"/><circle cx="255" cy="292" r="13" stroke="#936000" fill="none"/></g>
+<use href="#db" x="255" y="292" stroke="#936000"/>
+<text x="322" y="298" font-size="16" fill="#1f2328" font-weight="500" text-anchor="middle" >PostgreSQL</text>
+</g>
+<path d="M495 163l5 7 5-7" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="inventory">
+<rect x="412" y="174" width="176" height="144" rx="12" fill="#d8f4f1" stroke="#09756e" stroke-width="1.5"/>
+<path d="M412 228v-42q0-12 12-12h152q12 0 12 12v42Z" fill="#09756e"/>
+<g transform="translate(438 201)">
+<g class="symbol" >
+<path d="M0 -13l13 7v13L0 14l-13-7V-6ZM-13 -6L0 1l13-7M0 1v13M-7 -9l13 7" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g>
+<text x="516" y="208" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" >Inventory</text>
+<text x="500" y="253" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle" >Stock reservations</text>
+<path d="M430 268h140" fill="none" stroke="#09756e88" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="ring" x="411" y="173" width="178" height="146" rx="13" stroke="#09756e" style="--delay:4.85s"/>
+<g class="activity" style="--delay:4.85s"><rect x="423" y="275" width="154" height="33" rx="8" fill="#09756e" opacity=".18"/><circle cx="445" cy="292" r="13" stroke="#09756e" fill="none"/></g>
+<rect class="ring" x="411" y="173" width="178" height="146" rx="13" stroke="#09756e" style="--delay:8.9s"/>
+<g class="activity" style="--delay:8.9s"><rect x="423" y="275" width="154" height="33" rx="8" fill="#09756e" opacity=".18"/><circle cx="445" cy="292" r="13" stroke="#09756e" fill="none"/></g>
+<rect class="ring" x="411" y="173" width="178" height="146" rx="13" stroke="#09756e" style="--delay:10.3s"/>
+<g class="activity" style="--delay:10.3s"><rect x="423" y="275" width="154" height="33" rx="8" fill="#09756e" opacity=".18"/><circle cx="445" cy="292" r="13" stroke="#09756e" fill="none"/></g>
+<use href="#db" x="445" y="292" stroke="#09756e"/>
+<text x="512" y="298" font-size="16" fill="#1f2328" font-weight="500" text-anchor="middle" >PostgreSQL</text>
+</g>
+<path d="M685 163l5 7 5-7" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="cart">
+<rect x="602" y="174" width="176" height="144" rx="12" fill="#fce6f1" stroke="#a53972" stroke-width="1.5"/>
+<path d="M602 228v-42q0-12 12-12h152q12 0 12 12v42Z" fill="#a53972"/>
+<g transform="translate(628 201)">
+<g class="symbol" >
+<path d="M-14 -11h5l4 16h15l3-12H-8M-5 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g>
+<text x="706" y="208" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" >Cart</text>
+<text x="690" y="253" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle" >Cart items</text>
+<path d="M620 268h140" fill="none" stroke="#a5397288" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="ring" x="601" y="173" width="178" height="146" rx="13" stroke="#a53972" style="--delay:4.85s"/>
+<g class="activity" style="--delay:4.85s"><rect x="613" y="275" width="154" height="33" rx="8" fill="#a53972" opacity=".18"/><circle cx="635" cy="292" r="13" stroke="#a53972" fill="none"/></g>
+<rect class="ring" x="601" y="173" width="178" height="146" rx="13" stroke="#a53972" style="--delay:7.25s"/>
+<g class="activity" style="--delay:7.25s"><rect x="613" y="275" width="154" height="33" rx="8" fill="#a53972" opacity=".18"/><circle cx="635" cy="292" r="13" stroke="#a53972" fill="none"/></g>
+<rect class="ring" x="601" y="173" width="178" height="146" rx="13" stroke="#a53972" style="--delay:11.65s"/>
+<g class="activity" style="--delay:11.65s"><rect x="613" y="275" width="154" height="33" rx="8" fill="#a53972" opacity=".18"/><circle cx="635" cy="292" r="13" stroke="#a53972" fill="none"/></g>
+<use href="#db" x="635" y="292" stroke="#a53972"/>
+<text x="702" y="298" font-size="16" fill="#1f2328" font-weight="500" text-anchor="middle" >PostgreSQL</text>
+</g>
+<path d="M875 163l5 7 5-7" fill="none" stroke="#657bcc" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="ordering">
+<rect x="792" y="174" width="176" height="144" rx="12" fill="#e0e8ff" stroke="#324dc8" stroke-width="1.5"/>
+<path d="M792 228v-42q0-12 12-12h152q12 0 12 12v42Z" fill="#324dc8"/>
+<g transform="translate(818 201)">
+<g class="symbol" >
+<path d="M-5 -10h-6v23h22v-23H5M-5 -13H5v6H-5ZM-5 3l4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g>
+<text x="896" y="208" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" >Ordering</text>
+<text x="880" y="253" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle" >Order lifecycle</text>
+<path d="M810 268h140" fill="none" stroke="#324dc888" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="ring" x="791" y="173" width="178" height="146" rx="13" stroke="#324dc8" style="--delay:2.95s"/>
+<g class="activity" style="--delay:2.95s"><rect x="803" y="275" width="154" height="33" rx="8" fill="#324dc8" opacity=".18"/><circle cx="825" cy="292" r="13" stroke="#324dc8" fill="none"/></g>
+<rect class="ring" x="791" y="173" width="178" height="146" rx="13" stroke="#324dc8" style="--delay:5.35s"/>
+<g class="activity" style="--delay:5.35s"><rect x="803" y="275" width="154" height="33" rx="8" fill="#324dc8" opacity=".18"/><circle cx="825" cy="292" r="13" stroke="#324dc8" fill="none"/></g>
+<rect class="ring" x="791" y="173" width="178" height="146" rx="13" stroke="#324dc8" style="--delay:7.2s"/>
+<g class="activity" style="--delay:7.2s"><rect x="803" y="275" width="154" height="33" rx="8" fill="#324dc8" opacity=".18"/><circle cx="825" cy="292" r="13" stroke="#324dc8" fill="none"/></g>
+<use href="#db" x="825" y="292" stroke="#324dc8"/>
+<text x="892" y="298" font-size="16" fill="#1f2328" font-weight="500" text-anchor="middle" >PostgreSQL</text>
+</g>
+<text x="70" y="365" font-size="19" fill="#1f2328" font-weight="700" text-anchor="start" >Checkout</text>
+<path d="M171 359h29" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209" y="365" font-size="16" fill="#394568" font-weight="500" text-anchor="start" >HTTP</text>
+<path d="M830 318V358H310V321" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305 329l5-8 5 8" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M500 358V321" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M495 329l5-8 5 8" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690 358V321" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M685 329l5-8 5 8" fill="none" stroke="#394568" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32" y="393" width="936" height="210" rx="16" fill="#e7edff" stroke="#657bcc" stroke-width="1.5"/>
+<rect x="32" y="393" width="936" height="210" rx="16" class="ring" stroke="#ff791a" style="--delay:6.25s"/>
+<rect x="32" y="393" width="936" height="210" rx="16" class="ring" stroke="#ff791a" style="--delay:7.9s"/>
+<rect x="32" y="393" width="936" height="210" rx="16" class="ring" stroke="#ff791a" style="--delay:9.3s"/>
+<rect x="32" y="393" width="936" height="210" rx="16" class="ring" stroke="#ff791a" style="--delay:10.65s"/>
+<g class="broker" transform="translate(18 0)"><g class="symbol"><path fill="#ff791a" d="M55 426v-17h6v11h6v-11h6v11h10v16H55Z"/><rect x="72" y="425" width="5" height="5" fill="white"/></g></g>
+<text x="112" y="434" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start" >RabbitMQ</text>
+<text x="73" y="463" font-size="17" fill="#394568" font-weight="500" text-anchor="start" >Event delivery</text>
+<path d="M48 320V547q0 12 12 12H630q12 0 12 -12V322" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 320V547q0 12 12 12H630q12 0 12 -12V322" fill="none" stroke="#6742c7" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48" cy="319" r="5" fill="#6742c7"/><path d="M642 319l-7 11h14Z" fill="#6742c7"/>
+<text class="event" style="--ink:#1f2328;--accent:#6742c7;--delay:10.7s" x="304" y="549" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle" >Customer registered</text>
+<path d="M927 320V478q0 12 -12 12H564q-12 0 -12 -12V322" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M927 320V478q0 12 -12 12H564q-12 0 -12 -12V322" fill="none" stroke="#324dc8" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="927" cy="319" r="5" fill="#324dc8"/><path d="M552 319l-7 11h14Z" fill="#324dc8"/>
+<text class="event" style="--ink:#1f2328;--accent:#324dc8;--delay:7.95s" x="775" y="480" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle" >Order cancelled</text>
+<path d="M258 320V418q0 12 12 12H440q12 0 12 -12V322" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M258 320V418q0 12 12 12H440q12 0 12 -12V322" fill="none" stroke="#936000" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="258" cy="319" r="5" fill="#936000"/><path d="M452 319l-7 11h14Z" fill="#936000"/>
+<text class="event" style="--ink:#1f2328;--accent:#936000;--delay:9.35s" x="355" y="420" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle" >Variant added</text>
+<path d="M875 320V418q0 12 -12 12H754q-12 0 -12 -12V322" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M875 320V418q0 12 -12 12H754q-12 0 -12 -12V322" fill="none" stroke="#324dc8" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="875" cy="319" r="5" fill="#324dc8"/><path d="M742 319l-7 11h14Z" fill="#324dc8"/>
+<text class="event" style="--ink:#1f2328;--accent:#324dc8;--delay:6.3s" x="808" y="420" font-size="16" fill="#1f2328" font-weight="600" text-anchor="middle" >Order placed</text>
+<text x="500" y="636" font-size="17" fill="#394568" font-weight="500" text-anchor="middle" >Service outbox   →   RabbitMQ   →   Consumer inbox</text>
+<path class="packet" pathLength="100" d="M787 67H732" stroke="#ac6500" style="--delay:0s"/>
+<path class="packet" pathLength="100" d="M500 111V140H870Q880 140 880 150V169" stroke="#ac6500" style="--delay:1.6s"/>
+<path class="packet" pathLength="100" d="M830 319V358H690V322" stroke="#ac6500" style="--delay:3.5s"/>
+<path class="packet" pathLength="100" d="M830 319V358H310V322" stroke="#ac6500" style="--delay:3.5s"/>
+<path class="packet" pathLength="100" d="M830 319V358H500V322" stroke="#ac6500" style="--delay:3.5s"/>
+<path class="packet" pathLength="100" d="M213 67H268" stroke="#344fc7" style="--delay:11.6s"/>
+<path class="packet" pathLength="100" d="M500 111V140H310V169" stroke="#344fc7" style="--delay:13.2s"/>
+<path class="packet" pathLength="100" d="M875 320V418q0 12 -12 12H754q-12 0 -12 -12V322" stroke="#324dc8" style="--delay:5.9s"/>
+<path class="packet" pathLength="100" d="M875 320V418q0 12 -12 12H754q-12 0 -12 -12V322" stroke="#18234b" style="--delay:5.97s"/>
+<path class="packet" pathLength="100" d="M927 320V478q0 12 -12 12H564q-12 0 -12 -12V322" stroke="#324dc8" style="--delay:7.55s"/>
+<path class="packet" pathLength="100" d="M927 320V478q0 12 -12 12H564q-12 0 -12 -12V322" stroke="#18234b" style="--delay:7.62s"/>
+<path class="packet" pathLength="100" d="M258 320V418q0 12 12 12H440q12 0 12 -12V322" stroke="#936000" style="--delay:8.95s"/>
+<path class="packet" pathLength="100" d="M258 320V418q0 12 12 12H440q12 0 12 -12V322" stroke="#18234b" style="--delay:9.02s"/>
+<path class="packet" pathLength="100" d="M48 320V547q0 12 12 12H630q12 0 12 -12V322" stroke="#6742c7" style="--delay:10.3s"/>
+<path class="packet" pathLength="100" d="M48 320V547q0 12 12 12H630q12 0 12 -12V322" stroke="#18234b" style="--delay:10.37s"/>
+</svg>

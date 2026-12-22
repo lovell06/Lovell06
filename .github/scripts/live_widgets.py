@@ -38,11 +38,13 @@ SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 THEMES = {
     "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", sub="#59636e", empty="#e6ebfa",
-                  bars=["#74a9e6", "#1971c2", "#7048e8", "#e8590c"],
-                  blue="#1864ab", orange="#b03a0b", rail="#acc9e8", message="#424c58"),
+                  bars=["#a5b8ff", "#5f7bf0", "#344fc7", "#f59f00"],
+                  blue="#304aca", gold="#895900", rail="#98aaf4", message="#394568",
+                  grid="#1f2328", opacity=".06"),
     "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", sub="#9198a1", empty="#1a2342",
-                 bars=["#3b6fb5", "#4dabf7", "#9775fa", "#ff922b"],
-                 blue="#74c0fc", orange="#ffa94d", rail="#385780", message="#bec9d6"),
+                 bars=["#4058ad", "#6383ff", "#a5b8ff", "#ffd43b"],
+                 blue="#a5b8ff", gold="#ffd43b", rail="#5266a5", message="#c4ceef",
+                 grid="#ffffff", opacity=".055"),
 }
 
 
@@ -68,13 +70,21 @@ def shade(color, factor):
     return "#" + "".join(f"{int(int(color[i:i + 2], 16) * factor):02x}" for i in (1, 3, 5))
 
 
+def banner_grid(width, height, theme):
+    """Match the banner’s 40-unit grid and half-cell vertical offset."""
+    return (f'<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">'
+            f'<path d="M.5 0v40M0 20h40" stroke="{theme["grid"]}" stroke-opacity="{theme["opacity"]}"/>'
+            f'</pattern></defs><rect x="2" y="2" width="{width - 4}" height="{height - 4}" '
+            f'rx="10" fill="url(#grid)"/>')
+
+
 def document(width, height, title, description, css, body, theme):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
             f'height="{height}" role="img" aria-labelledby="t d" font-family="{SANS}">'
             f'<title id="t">{escape(title)}</title><desc id="d">{escape(description)}</desc>'
             f'<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
             f'<rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="11" fill="{theme["bg"]}" '
-            f'stroke="{theme["edge"]}" stroke-width="1.5"/>{body}</svg>')
+            f'stroke="{theme["edge"]}" stroke-width="1.5"/>{banner_grid(width, height, theme)}{body}</svg>')
 
 
 def day_label(date):
@@ -123,7 +133,7 @@ def skyline(calendar, theme):
     total = calendar["totalContributions"]
     peak_day = day_label(dt.date.fromisoformat(peak["date"]))
     summary = f"{active} active days. Busiest day: {peak_day}, with {peak['contributionCount']}."
-    head = (text(40, 50, f"{total} contributions in the last year", 24, theme["ink"], 700)
+    head = (text(40, 50, f"{total} contributions in the last year", 24, theme["blue"], 700)
             + text(40, 78, summary, 18, theme["sub"]))
     css = (".b{transform-box:fill-box;transform-origin:50% 100%;animation:g 16s cubic-bezier(.2,.8,.3,1) infinite;"
            "animation-delay:calc(var(--w)*35ms)}"
@@ -144,24 +154,24 @@ TIMELINE_CSS = """
 
 def timeline(rows, theme):
     """Branch off a shared time axis to a separate cube for each project."""
-    blue, orange = theme["bars"][1], theme["bars"][3]
+    blue, gold = theme["bars"][1], theme["bars"][3]
     height = 74 * (len(rows) - 1)
     body = ""
     if height:
         rail = f'M46 0v{height}'
         body += (f'<path d="{rail}" stroke="{theme["rail"]}" stroke-width="3"/>'
-                 f'<path class="flow" d="{rail}" stroke="{blue}" stroke-width="3"/>')
+                 f'<path class="flow" d="{rail}" stroke="{gold}" stroke-width="3"/>')
 
     for i in range(len(rows)):
         y = i * 74
-        color = blue if i else orange
+        color = blue if i else gold
         branch = "M46 0H90" if not i else "M46 -36C46 -10 76 -24 90 0"
         body += (f'<g transform="translate(0 {y})">'
                  f'<path d="{branch}" fill="none" stroke="{theme["rail"]}" stroke-width="3"/>'
                  f'<circle cx="46" r="5" fill="{theme["bg"]}" stroke="{color}" stroke-width="3"/>'
                  f'<g transform="translate(90 0)"><g class="cube" style="animation-delay:-{i}s">')
         if not i:
-            body += f'<circle class="halo" r="24" fill="{orange}"/>'
+            body += f'<circle class="halo" r="24" fill="{gold}"/>'
         body += (f'<path d="M0 -17L17 -8 0 1 -17 -8Z" fill="{color}"/>'
                  f'<path d="M-17 -8L0 1V18L-17 9Z" fill="{shade(color, .8)}"/>'
                  f'<path d="M17 -8L0 1V18L17 9Z" fill="{shade(color, .62)}"/>'
@@ -179,7 +189,7 @@ def latest_work(repositories, theme):
     rows = sorted(rows, key=lambda row: row[2], reverse=True)[:MAX_REPOS]
     height = 112 + 74 * len(rows)
     subtitle = "Latest commit on each project’s default branch" if rows else "No recent commits to show"
-    body = (text(40, 50, "Recent work", 24, theme["ink"], 700)
+    body = (text(40, 50, "Recent work", 24, theme["blue"], 700)
             + text(40, 78, subtitle, 18, theme["sub"]))
     if rows:
         body += timeline(rows, theme)
@@ -189,7 +199,7 @@ def latest_work(repositories, theme):
         when = dt.datetime.fromisoformat(date.replace("Z", "+00:00"))
         name = name if len(name) <= 32 else name[:31] + "…"
         message = message if len(message) <= 72 else message[:71].rstrip() + "…"
-        accent = theme["blue"] if i else theme["orange"]
+        accent = theme["blue"] if i else theme["gold"]
         body += (text(132, y, name, 20, theme["ink"], 700)
                  + text(854, y, f"{day_label(when.date())} {when.year}", 16, theme["sub"], anchor="end")
                  + f'<rect x="872" y="{y - 20}" width="88" height="27" rx="6" fill="{accent}" opacity=".12"/>'
