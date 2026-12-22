@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
+<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. Think like a programmer, solve like an engineer. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
 
 <p>
   <a href="https://linkedin.com/in/son-tran-226494405"><img src="assets/button-linkedin.svg" alt="LinkedIn"></a>
@@ -6,11 +6,13 @@
   <a href="https://github.com/lovell06/Vendora"><img src="assets/button-vendora.svg" alt="Vendora source code"></a>
 </p>
 
-I am a third-year Information Technology student at Ho Chi Minh City University of Education (HCMUE). I build back-end systems in C# and ASP.NET Core, and I aim to become a solution architect. My projects therefore record two things: the design I chose and what that choice costs.
+I build back-end systems in C# and ASP.NET Core. When I learn a tool, I ask why it works, not only how to use it. I want to become a solution architect, so I write down what each design choice costs.
+
+I am in my third year of Information Technology at Ho Chi Minh City University of Education (HCMUE), Vietnam.
 
 ## Main project: Vendora
 
-[Vendora](https://github.com/lovell06/Vendora) is an e-commerce system that I have designed and built alone since August 2026. It has five services, an API gateway and a Blazor storefront.
+[Vendora](https://github.com/lovell06/Vendora) is an online store that I have designed and built alone since August 2026. Behind its Blazor storefront, an API gateway leads to five services. In each service, the Domain project references no database, message broker or web framework.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -19,64 +21,64 @@ I am a third-year Information Technology student at Ho Chi Minh City University 
 
 ### Design decisions
 
-Open a decision to see its reason and its cost.
+Each decision solves one problem and creates another. Open one to see both.
 
 <details>
-<summary><b>Store events with the data before publishing them</b></summary>
+<summary><b>Save the event with the order, then publish it</b></summary>
 <br>
 
-**Context.** If a service saves an order and then crashes before publishing the event, other services never learn about the order.
+**Problem.** If Ordering saves an order and crashes before publishing the event, Cart never learns about the order.
 
-**Decision.** The service writes the event to an outbox table in the same transaction as the order. A worker publishes it to RabbitMQ. The receiving service records it in an inbox table, which rejects repeated message IDs.
+**Decision.** Ordering writes the event to an outbox table in the same transaction as the order. A worker publishes it to RabbitMQ, and Cart records it in an inbox table that rejects repeated message IDs.
 
-**Cost.** Events arrive after a polling delay. Delivery is at least once, so every handler must tolerate running twice.
+**Cost.** Each event waits for the next poll, one second by default. A crash can run a handler twice, so every handler must tolerate repetition.
 </details>
 
 <details>
-<summary><b>Reserve stock over HTTP, not through an event</b></summary>
+<summary><b>Reserve stock with a direct call, not an event</b></summary>
 <br>
 
-**Context.** A customer should know immediately whether the items are in stock.
+**Problem.** A customer must learn at once whether the items are in stock.
 
-**Decision.** Ordering calls Inventory directly while placing the order, then confirms or rejects the order from the reply.
+**Decision.** Ordering calls Inventory over HTTP, then confirms or rejects the order from the reply.
 
-**Cost.** Customers cannot place orders while Inventory is down. If Ordering fails after the reservation but before its own commit, the stock stays reserved. Vendora does not handle this case yet.
+**Cost.** When Inventory is down, nobody can order. If Ordering fails between the reservation and its own commit, the stock stays reserved, and Vendora does not release it yet.
 </details>
 
 <details>
-<summary><b>Verify tokens with a public key and check revocation at the gateway</b></summary>
+<summary><b>Verify tokens in every service, check revocation at the gateway</b></summary>
 <br>
 
-**Context.** Every service must identify the user, but only Identity should be able to issue tokens.
+**Problem.** Every service must identify the user, but only Identity may issue tokens.
 
-**Decision.** Identity signs tokens with a private key (RS256), and the services verify them with the public key. The gateway also checks a Redis list of revoked tokens, so logging out takes effect at once.
+**Decision.** Identity signs tokens with a private key (RS256), and each service verifies them with the public key. The gateway also checks a Redis list of revoked tokens, so logging out takes effect at once.
 
-**Cost.** Each authenticated request through the gateway needs a Redis lookup, which makes Redis a dependency of sign-in state.
+**Cost.** Every authenticated request needs a Redis lookup. When Redis is down, those requests fail.
 </details>
 
 <details>
-<summary><b>Detect conflicting updates instead of locking rows</b></summary>
+<summary><b>Detect conflicts instead of locking rows</b></summary>
 <br>
 
-**Context.** Two requests can change the same stock item or order at the same time.
+**Problem.** Two requests can change the same stock item or order at the same time.
 
-**Decision.** Stock items and orders use PostgreSQL's `xmin` column as a version number. The second write fails if the row has changed since it was read.
+**Decision.** Stock items and orders use PostgreSQL's `xmin` column as a version number. If the row has changed since the request read it, the write fails and the service returns 409 Conflict.
 
-**Cost.** The losing request must be retried, which becomes more frequent for popular items.
+**Cost.** The losing client must retry. The more popular the item, the more often this happens.
 </details>
 
-**Still missing.** Vendora has no automated tests, distributed tracing or CI pipeline, and the storefront does not cover the ordering workflow.
+**Still missing.** Automated tests, distributed tracing, a CI pipeline, and storefront pages for orders.
 
-## How my designs have changed
+## From one program to five services
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/evolution-dark.svg">
   <img src="assets/evolution-light.svg" width="100%" alt="Three projects in order: Flight Manager, a layered C++ program from November 2025; Fast Food Ordering, a modular monolith in .NET from May to July 2026; and Vendora, five .NET services since August 2026.">
 </picture>
 
-- [Flight Manager](https://github.com/lovell06/Flight-Manager) was a team project that separated interface, service, repository and core code, with hand-written list and queue structures.
-- [Fast Food Ordering System](https://github.com/lovell06/FastFoodOrderingSystem) implements accounts and authentication in one deployable application. I wrote its mediator and its decorators for logging, transactions and caching.
-- [Vendora](https://github.com/lovell06/Vendora) splits the domain into services and adds the messaging needed to keep them consistent.
+- **[Flight Manager](https://github.com/lovell06/Flight-Manager).** My team split one C++ program into interface, service, repository and core layers, and wrote its own list and queue.
+- **[Fast Food Ordering System](https://github.com/lovell06/FastFoodOrderingSystem).** I built accounts and authentication as one deployable application, and wrote the mediator and its logging, transaction and caching decorators by hand.
+- **[Vendora](https://github.com/lovell06/Vendora).** I gave each service its own database, and used messages to keep the services consistent.
 
 ## Activity
 
@@ -90,7 +92,7 @@ Open a decision to see its reason and its cost.
   <img src="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-light.svg" width="100%" alt="The latest commit in each recently updated project.">
 </picture>
 
-<sub>Redrawn once a day by a <a href="https://github.com/lovell06/Lovell06/blob/main/.github/workflows/live-widgets.yml">GitHub Actions workflow</a>.</sub>
+<sub>A <a href="https://github.com/lovell06/Lovell06/blob/main/.github/workflows/live-widgets.yml">GitHub Actions workflow</a> redraws both images once a day.</sub>
 
 ## Technology
 
@@ -99,12 +101,16 @@ Open a decision to see its reason and its cost.
   <img src="assets/stack-light.svg" width="100%" alt="Languages: C#, C++, JavaScript. Back end: ASP.NET Core, EF Core, MediatR, YARP. Data: PostgreSQL, Redis. Messaging: RabbitMQ. DevOps: Docker, GitHub Actions, Nginx, Linux.">
 </picture>
 
-**Where I use them.** Vendora uses C#, the whole back-end, data and messaging groups, and Docker. The CPU Scheduling Simulator uses JavaScript, Docker, GitHub Actions and Nginx. Flight Manager uses C++.
+**Where I use them.** Vendora uses C#, Docker, and every tool in the back-end, data and messaging groups. The CPU Scheduling Simulator uses JavaScript, Docker, GitHub Actions and Nginx. Flight Manager uses C++.
 
 ## Team projects
 
-| Project | My contribution |
+| Project | What I built |
 | :--- | :--- |
-| [CampusMate](https://github.com/quocthai07/campusmate) | ASP.NET Core back-end structure, JWT registration and login, task module |
-| [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management) | Authentication, inventory transactions, Docker setup |
-| [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) | Round Robin scheduler, unit tests, Docker and GitHub Actions pipeline |
+| [CampusMate](https://github.com/quocthai07/campusmate), a study planner | The ASP.NET Core back-end structure, JWT registration and login, and the task module |
+| [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management) | Authentication, inventory transactions, and the Docker setup |
+| [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) | The Round Robin scheduler, the unit tests, and the Docker and GitHub Actions pipeline |
+
+<br>
+
+<p align="center"><b>Code. Understand. Build. Improve.</b></p>
