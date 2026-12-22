@@ -27,7 +27,7 @@ query($login: String!) {
                  orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
         name
-        defaultBranchRef { target { ... on Commit { messageHeadline committedDate } } }
+        defaultBranchRef { target { ... on Commit { oid messageHeadline committedDate } } }
       }
     }
   }
@@ -39,12 +39,10 @@ MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',
 THEMES = {
     "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", sub="#59636e", empty="#e6ebfa",
                   bars=["#74a9e6", "#1971c2", "#7048e8", "#e8590c"],
-                  names=["#1864ab", "#237032", "#b03a0b", "#6236d9"],
-                  cards=["#d0e8ff", "#d3f4d9", "#ffe3c2", "#e5dbff"]),
+                  blue="#1864ab", orange="#b03a0b", rail="#acc9e8", message="#424c58"),
     "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", sub="#9198a1", empty="#1a2342",
                  bars=["#3b6fb5", "#4dabf7", "#9775fa", "#ff922b"],
-                 names=["#74c0fc", "#69db7c", "#ffa94d", "#b197fc"],
-                 cards=["#123456", "#17401f", "#4a2b10", "#2f2456"]),
+                 blue="#74c0fc", orange="#ffa94d", rail="#385780", message="#bec9d6"),
 }
 
 
@@ -134,35 +132,71 @@ def skyline(calendar, theme):
                     f"{total} contributions in the last year. {summary}", css, head + body, theme)
 
 
+TIMELINE_CSS = """
+.cube{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+.halo{opacity:.15;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.32}}
+.flow{stroke-dasharray:12 300;animation:travel 5s linear infinite}
+@keyframes travel{from{stroke-dashoffset:12}to{stroke-dashoffset:-300}}
+"""
+
+
+def timeline(rows, theme):
+    """Branch off a shared time axis to a separate cube for each project."""
+    blue, orange = theme["bars"][1], theme["bars"][3]
+    height = 74 * (len(rows) - 1)
+    body = ""
+    if height:
+        rail = f'M46 0v{height}'
+        body += (f'<path d="{rail}" stroke="{theme["rail"]}" stroke-width="3"/>'
+                 f'<path class="flow" d="{rail}" stroke="{blue}" stroke-width="3"/>')
+
+    for i in range(len(rows)):
+        y = i * 74
+        color = blue if i else orange
+        branch = "M46 0H90" if not i else "M46 -36C46 -10 76 -24 90 0"
+        body += (f'<g transform="translate(0 {y})">'
+                 f'<path d="{branch}" fill="none" stroke="{theme["rail"]}" stroke-width="3"/>'
+                 f'<circle cx="46" r="5" fill="{theme["bg"]}" stroke="{color}" stroke-width="3"/>'
+                 f'<g transform="translate(90 0)"><g class="cube" style="animation-delay:-{i}s">')
+        if not i:
+            body += f'<circle class="halo" r="24" fill="{orange}"/>'
+        body += (f'<path d="M0 -17L17 -8 0 1 -17 -8Z" fill="{color}"/>'
+                 f'<path d="M-17 -8L0 1V18L-17 9Z" fill="{shade(color, .8)}"/>'
+                 f'<path d="M17 -8L0 1V18L17 9Z" fill="{shade(color, .62)}"/>'
+                 '</g></g></g>')
+    return f'<g transform="translate(0 132)">{body}</g>'
+
+
 def latest_work(repositories, theme):
-    """The newest commit in each recently updated repository, typed out like a terminal."""
+    """Show the latest default-branch commit for each recently updated project."""
     rows = []
     for repo in repositories:
         commit = (repo.get("defaultBranchRef") or {}).get("target") or {}
         if repo["name"] not in HIDDEN and commit.get("messageHeadline"):
-            rows.append((repo["name"], commit["messageHeadline"], commit["committedDate"]))
+            rows.append((repo["name"], commit["messageHeadline"], commit["committedDate"], commit["oid"][:7]))
     rows = sorted(rows, key=lambda row: row[2], reverse=True)[:MAX_REPOS]
-    height = 100 + 74 * len(rows)
-    body = text(40, 50, "Latest commit in each project", 24, theme["ink"], 700)
-    css = ""
-    for i, (name, message, date) in enumerate(rows):
-        y = 102 + i * 74
-        message = message if len(message) <= 72 else message[:71].rstrip() + "…"
+    height = 112 + 74 * len(rows)
+    subtitle = "Latest commit on each project’s default branch" if rows else "No recent commits to show"
+    body = (text(40, 50, "Recent work", 24, theme["ink"], 700)
+            + text(40, 78, subtitle, 18, theme["sub"]))
+    if rows:
+        body += timeline(rows, theme)
+    mono = f'font-family="{MONO}"'
+    for i, (name, message, date, short_hash) in enumerate(rows):
+        y = 130 + i * 74
         when = dt.datetime.fromisoformat(date.replace("Z", "+00:00"))
-        color = theme["names"][i % 4]
-        start, end = i * 5, 5 + i * 5
-        css += f"@keyframes k{i}{{0%,{start}%{{width:0}}{end}%,96%{{width:920px}}100%{{width:0}}}}"
-        body += (f'<rect x="40" y="{y - 26}" width="920" height="64" rx="8" fill="{theme["cards"][i % 4]}"/>'
-                 f'<clipPath id="c{i}"><rect x="40" y="{y - 26}" width="920" height="64" '
-                 f'style="animation:k{i} 18s steps(40) infinite"/></clipPath><g clip-path="url(#c{i})">'
-                 + text(58, y, name, 19, color, 700)
-                 + text(942, y, f"{day_label(when.date())} {when.year}", 16, theme["ink"], anchor="end")
-                 + text(58, y + 25, message, 17, theme["ink"], extra=f'font-family="{MONO}"') + "</g>")
-    y = 102 + len(rows) * 74 - 22
-    css += "@keyframes o{50%{opacity:0}}.o{animation:o 1.1s steps(1) infinite}"
-    body += f'<rect class="o" x="40" y="{y}" width="11" height="4" fill="{theme["ink"]}"/>'
-    description = "; ".join(f"{name}: {message}" for name, message, _ in rows)
-    return document(1000, height, "Latest work", description, css, body, theme)
+        name = name if len(name) <= 32 else name[:31] + "…"
+        message = message if len(message) <= 72 else message[:71].rstrip() + "…"
+        accent = theme["blue"] if i else theme["orange"]
+        body += (text(132, y, name, 20, theme["ink"], 700)
+                 + text(854, y, f"{day_label(when.date())} {when.year}", 16, theme["sub"], anchor="end")
+                 + f'<rect x="872" y="{y - 20}" width="88" height="27" rx="6" fill="{accent}" opacity=".12"/>'
+                 + text(916, y - 1, short_hash, 16, accent, 600, "middle", mono)
+                 + text(132, y + 26, message, 17, theme["message"], extra=mono))
+    description = "; ".join(f"{name} ({oid}): {message}" for name, message, _, oid in rows)
+    return document(1000, height, "Recent work", description or subtitle, TIMELINE_CSS, body, theme)
 
 
 def main():

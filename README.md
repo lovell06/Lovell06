@@ -116,7 +116,7 @@ When a topic is new to me, I work through four steps. The strip below follows on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-dark.svg">
-  <img src="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-light.svg" width="100%" alt="The latest commit in each recently updated project.">
+  <img src="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-light.svg" width="100%" alt="Latest default-branch commits by project, with dates and short commit hashes.">
 </picture>
 
 <sub>A <a href="https://github.com/lovell06/Lovell06/blob/main/.github/workflows/live-widgets.yml">GitHub Actions workflow</a> redraws both images once a day.</sub>
