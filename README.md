@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture.">
+<img src="assets/banner.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
 
 <p>
   <a href="https://linkedin.com/in/son-tran-226494405"><img src="assets/button-linkedin.svg" alt="LinkedIn"></a>
