@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 863" width="400" height="863" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><title id="t">Vendora architecture</title><desc id="d">Clients reach five services through one API gateway. Each service owns a database. Ordering calls Catalog, Inventory and Cart over HTTP. RabbitMQ carries variant added from Catalog to Inventory, order placed from Ordering to Cart, order cancelled from Ordering to Inventory, and customer registered from Identity to Cart.</desc><style>
+svg { --cycle:16s }
+.packet,.ring,.activity,.symbol,.event {
+  animation-duration:var(--cycle);
+  animation-iteration-count:infinite;
+  animation-delay:var(--delay,0s);
+}
+.packet {
+  fill:none; stroke-linecap:round; stroke-width:8; stroke-dasharray:.2 120;
+  opacity:0; animation-name:route; animation-timing-function:linear;
+}
+@keyframes route {
+  0% {stroke-dashoffset:1;opacity:0}
+  1%,9% {opacity:1}
+  10%,100% {stroke-dashoffset:-100;opacity:0}
+}
+.ring,.activity {opacity:0;pointer-events:none;animation-name:signal}
+.ring {fill:none;stroke-width:3}
+@keyframes signal {0%,8%,100%{opacity:0} 2%,4%{opacity:1}}
+.symbol {transform-box:fill-box;transform-origin:center;animation-name:beat}
+@keyframes beat {0%,7%,100%{transform:scale(1)} 2%{transform:scale(1.2)}}
+.event {animation-name:highlight}
+@keyframes highlight {0%,8%,100%{fill:var(--ink)} 2%,5%{fill:var(--accent)}}
+.gateway .symbol {animation-name:gatewayBeat}
+@keyframes gatewayBeat {
+  8.125%,14.375% {transform:scale(1)} 10.125% {transform:scale(1.2)}
+  80.625%,86.875% {transform:scale(1)} 82.625% {transform:scale(1.2)}
+}
+.ordering .symbol {animation-name:orderingBeat}
+@keyframes orderingBeat {
+  18.4375%,24.6875% {transform:scale(1)} 20.4375% {transform:scale(1.2)}
+  33.4375%,39.6875% {transform:scale(1)} 35.4375% {transform:scale(1.2)}
+  45%,51.25% {transform:scale(1)} 47% {transform:scale(1.2)}
+}
+.cart .symbol {animation-name:cartBeat}
+@keyframes cartBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  45.3125%,51.5625% {transform:scale(1)} 47.3125% {transform:scale(1.2)}
+  72.8125%,79.0625% {transform:scale(1)} 74.8125% {transform:scale(1.2)}
+}
+.catalog .symbol {animation-name:catalogBeat}
+@keyframes catalogBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  53.4375%,59.6875% {transform:scale(1)} 55.4375% {transform:scale(1.2)}
+  90.625%,96.875% {transform:scale(1)} 92.625% {transform:scale(1.2)}
+}
+.inventory .symbol {animation-name:inventoryBeat}
+@keyframes inventoryBeat {
+  30.3125%,36.5625% {transform:scale(1)} 32.3125% {transform:scale(1.2)}
+  55.625%,61.875% {transform:scale(1)} 57.625% {transform:scale(1.2)}
+  64.375%,70.625% {transform:scale(1)} 66.375% {transform:scale(1.2)}
+}
+.broker .symbol {animation-name:brokerBeat}
+@keyframes brokerBeat {
+  39.0625%,45.3125% {transform:scale(1)} 41.0625% {transform:scale(1.2)}
+  49.375%,55.625% {transform:scale(1)} 51.375% {transform:scale(1.2)}
+  58.125%,64.375% {transform:scale(1)} 60.125% {transform:scale(1.2)}
+  66.5625%,72.8125% {transform:scale(1)} 68.5625% {transform:scale(1.2)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x=".75" y=".75" width="398.5" height="861.5" rx="11" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 0v40M0 20h40" stroke="#1f2328" stroke-opacity=".06"/></pattern></defs><rect x="2" y="2" width="396" height="859" rx="10" fill="url(#grid)"/>
+<defs><radialGradient id="gateway" cy="20%" r="95%"><stop stop-color="#435fd6" /><stop offset="1" stop-color="#20357f" /></radialGradient>
+<g id="db" fill="none" stroke-width="1.6"><ellipse rx="8" ry="3" cy="-6" /><path d="M-8 -6V6C-8 10 8 10 8 6V-6M-8 0C-8 4 8 4 8 0" /></g></defs>
+<text x="200" y="31" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle" >Blazor storefront  ·  HTTP client</text>
+<path d="M200 39v16m-6-6 6 6 6-6" fill="none" stroke="#304aca" stroke-width="2"/>
+<rect x="18" y="60" width="364" height="71" rx="10" fill="url(#gateway)" stroke="#98aaf4" />
+<text x="200" y="88" font-size="22" fill="white" font-weight="700" text-anchor="middle" >YARP API gateway</text>
+<text x="200" y="114" font-size="16" fill="white" font-weight="400" text-anchor="middle" >Routing · JWT validation · Revocation</text>
+<text x="200" y="161" font-size="17" fill="#394568" font-weight="500" text-anchor="middle" >One PostgreSQL database per service</text>
+<rect x="18" y="178" width="364" height="46" rx="10" fill="#ebe6ff" stroke="#6742c7" />
+<path d="M28 178h137v46H28q-10 0-10-10v-26q0-10 10-10Z" fill="#6742c7"/>
+<g transform="translate(40 201) scale(0.78)"><g class="identity"><g transform="translate(-58 -201)"><g transform="translate(58 201)">
+<g class="symbol" style="--delay:9.95s">
+<path d="M-6 -6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M-11 12v-2q0-7 11-7t11 7v2Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+</g></g></g></g></g>
+<text x="61" y="207" font-size="18" fill="#fff" font-weight="700" text-anchor="start" >Identity</text>
+<text x="176" y="207" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start" >Accounts &amp; tokens</text>
+<rect x="18" y="178" width="364" height="46" rx="10" fill="none" stroke="#6742c7" class="ring" style="--delay:9.95s"/>
+<rect x="18" y="233" width="364" height="46" rx="10" fill="#fff2c4" stroke="#936000" />
+<path d="M28 233h137v46H28q-10 0-10-10v-26q0-10 10-10Z" fill="#936000"/>
+<g transform="translate(40 256) scale(0.78)"><g class="catalog"><g transform="translate(-248 -201)"><g transform="translate(248 201)">
+<g class="symbol">
+<path d="M-12 -11h9v9h-9ZM3 -11h9v9H3ZM-12 3h9v9h-9ZM3 3h9v9H3Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+</g></g></g></g></g>
+<text x="61" y="262" font-size="18" fill="#fff" font-weight="700" text-anchor="start" >Catalog</text>
+<text x="176" y="262" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start" >Product variants</text>
+<rect x="18" y="233" width="364" height="46" rx="10" fill="none" stroke="#936000" class="ring" style="--delay:4.85s"/>
+<rect x="18" y="233" width="364" height="46" rx="10" fill="none" stroke="#936000" class="ring" style="--delay:8.55s"/>
+<rect x="18" y="233" width="364" height="46" rx="10" fill="none" stroke="#936000" class="ring" style="--delay:14.5s"/>
+<rect x="18" y="288" width="364" height="46" rx="10" fill="#d8f4f1" stroke="#09756e" />
+<path d="M28 288h137v46H28q-10 0-10-10v-26q0-10 10-10Z" fill="#09756e"/>
+<g transform="translate(40 311) scale(0.78)"><g class="inventory"><g transform="translate(-438 -201)"><g transform="translate(438 201)">
+<g class="symbol">
+<path d="M0 -13l13 7v13L0 14l-13-7V-6ZM-13 -6L0 1l13-7M0 1v13M-7 -9l13 7" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+</g></g></g></g></g>
+<text x="61" y="317" font-size="18" fill="#fff" font-weight="700" text-anchor="start" >Inventory</text>
+<text x="176" y="317" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start" >Stock reservations</text>
+<rect x="18" y="288" width="364" height="46" rx="10" fill="none" stroke="#09756e" class="ring" style="--delay:4.85s"/>
+<rect x="18" y="288" width="364" height="46" rx="10" fill="none" stroke="#09756e" class="ring" style="--delay:8.9s"/>
+<rect x="18" y="288" width="364" height="46" rx="10" fill="none" stroke="#09756e" class="ring" style="--delay:10.3s"/>
+<rect x="18" y="343" width="364" height="46" rx="10" fill="#fce6f1" stroke="#a53972" />
+<path d="M28 343h137v46H28q-10 0-10-10v-26q0-10 10-10Z" fill="#a53972"/>
+<g transform="translate(40 366) scale(0.78)"><g class="cart"><g transform="translate(-628 -201)"><g transform="translate(628 201)">
+<g class="symbol">
+<path d="M-14 -11h5l4 16h15l3-12H-8M-5 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+</g></g></g></g></g>
+<text x="61" y="372" font-size="18" fill="#fff" font-weight="700" text-anchor="start" >Cart</text>
+<text x="176" y="372" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start" >Cart items</text>
+<rect x="18" y="343" width="364" height="46" rx="10" fill="none" stroke="#a53972" class="ring" style="--delay:4.85s"/>
+<rect x="18" y="343" width="364" height="46" rx="10" fill="none" stroke="#a53972" class="ring" style="--delay:7.25s"/>
+<rect x="18" y="343" width="364" height="46" rx="10" fill="none" stroke="#a53972" class="ring" style="--delay:11.65s"/>
+<rect x="18" y="398" width="364" height="46" rx="10" fill="#e0e8ff" stroke="#324dc8" />
+<path d="M28 398h137v46H28q-10 0-10-10v-26q0-10 10-10Z" fill="#324dc8"/>
+<g transform="translate(40 421) scale(0.78)"><g class="ordering"><g transform="translate(-818 -201)"><g transform="translate(818 201)">
+<g class="symbol">
+<path d="M-5 -10h-6v23h22v-23H5M-5 -13H5v6H-5ZM-5 3l4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round" />
+</g></g></g></g></g>
+<text x="61" y="427" font-size="18" fill="#fff" font-weight="700" text-anchor="start" >Ordering</text>
+<text x="176" y="427" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start" >Order lifecycle</text>
+<rect x="18" y="398" width="364" height="46" rx="10" fill="none" stroke="#324dc8" class="ring" style="--delay:2.95s"/>
+<rect x="18" y="398" width="364" height="46" rx="10" fill="none" stroke="#324dc8" class="ring" style="--delay:5.35s"/>
+<rect x="18" y="398" width="364" height="46" rx="10" fill="none" stroke="#324dc8" class="ring" style="--delay:7.2s"/>
+<path d="M20 465H380" stroke="#98aaf4"/>
+<text x="18" y="495" font-size="20" fill="#304aca" font-weight="700" text-anchor="start" >Checkout · HTTP</text>
+<text x="18" y="527" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start" >Ordering → Cart, Catalog, Inventory</text>
+<path d="M20 548H380" stroke="#98aaf4"/>
+<text x="18" y="579" font-size="20" fill="#304aca" font-weight="700" text-anchor="start" >RabbitMQ · Event delivery</text>
+<text x="18" y="605" font-size="16" fill="#394568" font-weight="400" text-anchor="start" >Service outbox → Broker → Consumer inbox</text>
+<text x="200" y="637" font-size="17" fill="#1f2328" font-weight="500" text-anchor="middle" >Order placed</text>
+<text x="20" y="660" font-size="17" fill="#324dc8" font-weight="700" text-anchor="start" >Ordering</text>
+<text x="380" y="660" font-size="17" fill="#a53972" font-weight="700" text-anchor="end" >Cart</text>
+<path d="M118 654H268l-7-6m7 6-7 6" stroke="#324dc8" stroke-width="2" fill="none"/><path class="packet" pathLength="100" d="M118 654H268" stroke="#895900" style="--delay:5.9s"/>
+<text x="200" y="697" font-size="17" fill="#1f2328" font-weight="500" text-anchor="middle" >Order cancelled</text>
+<text x="20" y="720" font-size="17" fill="#324dc8" font-weight="700" text-anchor="start" >Ordering</text>
+<text x="380" y="720" font-size="17" fill="#09756e" font-weight="700" text-anchor="end" >Inventory</text>
+<path d="M118 714H268l-7-6m7 6-7 6" stroke="#324dc8" stroke-width="2" fill="none"/><path class="packet" pathLength="100" d="M118 714H268" stroke="#895900" style="--delay:7.55s"/>
+<text x="200" y="757" font-size="17" fill="#1f2328" font-weight="500" text-anchor="middle" >Variant added</text>
+<text x="20" y="780" font-size="17" fill="#936000" font-weight="700" text-anchor="start" >Catalog</text>
+<text x="380" y="780" font-size="17" fill="#09756e" font-weight="700" text-anchor="end" >Inventory</text>
+<path d="M118 774H268l-7-6m7 6-7 6" stroke="#936000" stroke-width="2" fill="none"/><path class="packet" pathLength="100" d="M118 774H268" stroke="#895900" style="--delay:8.95s"/>
+<text x="200" y="817" font-size="17" fill="#1f2328" font-weight="500" text-anchor="middle" >Customer registered</text>
+<text x="20" y="840" font-size="17" fill="#6742c7" font-weight="700" text-anchor="start" >Identity</text>
+<text x="380" y="840" font-size="17" fill="#a53972" font-weight="700" text-anchor="end" >Cart</text>
+<path d="M118 834H268l-7-6m7 6-7 6" stroke="#6742c7" stroke-width="2" fill="none"/><path class="packet" pathLength="100" d="M118 834H268" stroke="#895900" style="--delay:10.3s"/>
+</svg>
