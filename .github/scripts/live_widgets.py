@@ -7,6 +7,8 @@ import json
 import os
 import pathlib
 import sys
+import textwrap
+import unicodedata
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -91,7 +93,7 @@ def day_label(date):
     return f"{date.day} {date:%B}"
 
 
-def skyline(calendar, theme):
+def skyline(calendar, theme, *, mobile=False):
     """One year of contributions as a row of blocks: one block a day, height = count."""
     weeks = calendar["weeks"]
     days = [d for w in weeks for d in w["contributionDays"]]
@@ -107,6 +109,7 @@ def skyline(calendar, theme):
         return f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in points)}z" fill="{fill}"/>'
 
     body, month = "", None
+    labels = ""
     for w, week in enumerate(weeks):
         blocks = ""
         for d in week["contributionDays"]:
@@ -127,7 +130,10 @@ def skyline(calendar, theme):
         first = dt.date.fromisoformat(week["contributionDays"][0]["date"])
         if first.month != month and first.day <= 7:
             x, y = point(w, 7)
-            body += text(round(x), round(y + 20), f"{first:%b}", 16, theme["sub"])
+            if not mobile:
+                body += text(round(x), round(y + 20), f"{first:%b}", 16, theme["sub"])
+            elif first.month in (1, 4, 7, 10) and w >= 2:
+                labels += text(round(x * .4), round(y * .4 + 20), f"{first:%b}", 15, theme["sub"])
         month = first.month if first.day <= 7 else month
 
     total = calendar["totalContributions"]
@@ -138,6 +144,15 @@ def skyline(calendar, theme):
     css = (".b{transform-box:fill-box;transform-origin:50% 100%;animation:g 16s cubic-bezier(.2,.8,.3,1) infinite;"
            "animation-delay:calc(var(--w)*35ms)}"
            "@keyframes g{0%{transform:scaleY(0)}6%,94%{transform:scaleY(1)}100%{transform:scaleY(0)}}")
+    if mobile:
+        # Scale only the geometry. Keep the caption and month labels readable.
+        head = (text(20, 33, f"{total:,} contributions", 23, theme["blue"], 700)
+                + text(20, 60, f"Past year · {active} active days", 17, theme["message"]))
+        if active:
+            head += text(20, 85, f"Peak of {top} on {peak_day}", 16, theme["sub"])
+        chart = f'<g transform="translate(0 64)"><g transform="scale(.4)">{body}</g>{labels}</g>'
+        return document(400, 259, "Contribution skyline", f"{total} contributions. {summary}",
+                        css, head + chart, theme)
     return document(1000, 430, "Contribution skyline",
                     f"{total} contributions in the last year. {summary}", css, head + body, theme)
 
@@ -150,6 +165,17 @@ TIMELINE_CSS = """
 .flow{stroke-dasharray:12 300;animation:travel 5s linear infinite}
 @keyframes travel{from{stroke-dashoffset:12}to{stroke-dashoffset:-300}}
 """
+
+
+def cube(color, i):
+    body = f'<g class="cube" style="animation-delay:-{i}s">'
+    if not i:
+        body += f'<circle class="halo" r="24" fill="{color}"/>'
+    body += (f'<path d="M0 -17L17 -8 0 1 -17 -8Z" fill="{color}"/>'
+             f'<path d="M-17 -8L0 1V18L-17 9Z" fill="{shade(color, .8)}"/>'
+             f'<path d="M17 -8L0 1V18L17 9Z" fill="{shade(color, .62)}"/>'
+             '</g>')
+    return body
 
 
 def timeline(rows, theme):
@@ -169,17 +195,46 @@ def timeline(rows, theme):
         body += (f'<g transform="translate(0 {y})">'
                  f'<path d="{branch}" fill="none" stroke="{theme["rail"]}" stroke-width="3"/>'
                  f'<circle cx="46" r="5" fill="{theme["bg"]}" stroke="{color}" stroke-width="3"/>'
-                 f'<g transform="translate(90 0)"><g class="cube" style="animation-delay:-{i}s">')
-        if not i:
-            body += f'<circle class="halo" r="24" fill="{gold}"/>'
-        body += (f'<path d="M0 -17L17 -8 0 1 -17 -8Z" fill="{color}"/>'
-                 f'<path d="M-17 -8L0 1V18L-17 9Z" fill="{shade(color, .8)}"/>'
-                 f'<path d="M17 -8L0 1V18L17 9Z" fill="{shade(color, .62)}"/>'
-                 '</g></g></g>')
+                 '<g transform="translate(90 0)">')
+        body += cube(color, i) + "</g></g>"
     return f'<g transform="translate(0 132)">{body}</g>'
 
 
-def latest_work(repositories, theme):
+def mobile_latest(rows, theme, description):
+    """Use one row per project, with separate metadata and wrapped subject lines."""
+    subtitle = "Latest commits on default branches" if rows else "No recent commits to show"
+    body = (text(20, 35, "Recent work", 23, theme["blue"], 700)
+            + text(20, 62, subtitle, 17, theme["message"]))
+    y = 103
+    last = y + 12
+    for i, (name, message, date, short_hash) in enumerate(rows):
+        when = dt.date.fromisoformat(date[:10])
+        accent = theme["blue"] if i else theme["gold"]
+        # Allow extra space for wide letters and double-width commit characters.
+        if len(name) > 23:
+            name = name[:22] + "…"
+        if i:
+            body += f'<path d="M32 {last}V{y - 22}" stroke="{theme["rail"]}" stroke-width="2"/>'
+        # Reuse one floating cube at each variable-height stop.
+        body += (f'<g transform="translate(32 {y - 7}) scale(.8)">'
+                 + cube(theme["bars"][1 if i else 3], i) + "</g>"
+                 + text(60, y, name, 19, theme["ink"], 700, extra=f'font-family="{MONO}"')
+                 + text(60, y + 25, f"{when.day} {when:%b %Y}", 16, theme["sub"])
+                 + text(380, y + 25, short_hash, 16, accent, 600, "end", f'font-family="{MONO}"'))
+        last = y + 8
+        wide = any(unicodedata.east_asian_width(c) in ("W", "F") for c in message)
+        width = 15 if wide else 31
+        lines = textwrap.wrap(message, width=width)
+        if len(lines) > 3:
+            lines[2] = lines[2][:width - 1].rstrip() + "…"
+        for line in lines[:3]:
+            y += 22
+            body += text(60, y + 29, line, 16, theme["message"], extra=f'font-family="{MONO}"')
+        y += 74
+    return document(400, y - 17, "Recent work", description or subtitle, TIMELINE_CSS, body, theme)
+
+
+def latest_work(repositories, theme, *, mobile=False):
     """Show the latest default-branch commit for each recently updated project."""
     rows = []
     for repo in repositories:
@@ -187,6 +242,9 @@ def latest_work(repositories, theme):
         if repo["name"] not in HIDDEN and commit.get("messageHeadline"):
             rows.append((repo["name"], commit["messageHeadline"], commit["committedDate"], commit["oid"][:7]))
     rows = sorted(rows, key=lambda row: row[2], reverse=True)[:MAX_REPOS]
+    description = "; ".join(f"{name} ({oid}): {message}" for name, message, _, oid in rows)
+    if mobile:
+        return mobile_latest(rows, theme, description)
     height = 112 + 74 * len(rows)
     subtitle = "Latest commit on each project’s default branch" if rows else "No recent commits to show"
     body = (text(40, 50, "Recent work", 24, theme["blue"], 700)
@@ -205,7 +263,6 @@ def latest_work(repositories, theme):
                  + f'<rect x="872" y="{y - 20}" width="88" height="27" rx="6" fill="{accent}" opacity=".12"/>'
                  + text(916, y - 1, short_hash, 16, accent, 600, "middle", mono)
                  + text(132, y + 26, message, 17, theme["message"], extra=mono))
-    description = "; ".join(f"{name} ({oid}): {message}" for name, message, _, oid in rows)
     return document(1000, height, "Recent work", description or subtitle, TIMELINE_CSS, body, theme)
 
 
@@ -214,10 +271,13 @@ def main():
     user = fetch(login)
     folder.mkdir(parents=True, exist_ok=True)
     for name, theme in THEMES.items():
-        (folder / f"skyline-{name}.svg").write_text(
-            skyline(user["contributionsCollection"]["contributionCalendar"], theme), encoding="utf-8")
-        (folder / f"latest-{name}.svg").write_text(
-            latest_work(user["repositories"]["nodes"], theme), encoding="utf-8")
+        for mobile in (False, True):
+            suffix = f"mobile-{name}" if mobile else name
+            (folder / f"skyline-{suffix}.svg").write_text(
+                skyline(user["contributionsCollection"]["contributionCalendar"], theme, mobile=mobile),
+                encoding="utf-8")
+            (folder / f"latest-{suffix}.svg").write_text(
+                latest_work(user["repositories"]["nodes"], theme, mobile=mobile), encoding="utf-8")
 
 
 if __name__ == "__main__":

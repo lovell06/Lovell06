@@ -1,30 +1,41 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. Think like a programmer, solve like an engineer. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward."></picture>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/banner-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Tran Nguyen Xuan Son. Software engineer in training, working toward solution architecture. The drawing shows Clean Architecture: a domain core, an application ring, and an infrastructure ring whose dependencies point inward.">
+</picture>
 
 <p align="center">
-  <a href="mailto:sontnx06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="78" alt="Email: sontnx06@gmail.com" title="sontnx06@gmail.com"></picture></a>
-  <a href="https://linkedin.com/in/son-tran-226494405"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="78" alt="LinkedIn"></picture></a>
-  <a href="https://leetcode.com/u/lovell06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-leetcode-dark.svg"><img src="assets/link-leetcode-light.svg" width="78" alt="LeetCode"></picture></a>
-  <a href="https://fb.com/lovell.06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-facebook-dark.svg"><img src="assets/link-facebook-light.svg" width="78" alt="Facebook"></picture></a>
+  <a href="mailto:sontnx06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="64" alt="Email: sontnx06@gmail.com" title="sontnx06@gmail.com"></picture></a>
+  <a href="https://linkedin.com/in/son-tran-226494405"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="64" alt="LinkedIn"></picture></a>
+  <a href="https://leetcode.com/u/lovell06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-leetcode-dark.svg"><img src="assets/link-leetcode-light.svg" width="64" alt="LeetCode"></picture></a>
+  <a href="https://fb.com/lovell.06"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-facebook-dark.svg"><img src="assets/link-facebook-light.svg" width="64" alt="Facebook"></picture></a>
 </p>
 
-I build back-end systems in C# and ASP.NET Core. When I learn a tool, I ask why it works, not only how to use it. I want to become a solution architect, so I write down what each design choice costs.
+I build back-end systems with **C# and ASP.NET Core**. I'm a third-year IT student at Ho Chi Minh City University of Education (HCMUE), Vietnam.
 
-I am in my third year of Information Technology at Ho Chi Minh City University of Education (HCMUE), Vietnam.
+My goal is to become a solution architect. I study how tools work and document the trade-offs behind my design decisions.
 
 ## Technology
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/stack-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <img src="assets/stack-light.svg" width="100%" alt="Languages: C#, C++, JavaScript. Back end: ASP.NET Core, EF Core, MediatR, YARP. Data: PostgreSQL, Redis. Messaging: RabbitMQ. DevOps: Docker, GitHub Actions, Nginx, Linux.">
 </picture>
 
-**Where I use them.** [Vendora](https://github.com/lovell06/Vendora) uses C#, Docker, and every tool in the back-end, data and messaging groups. The [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) uses JavaScript, Docker, GitHub Actions and Nginx. [Flight Manager](https://github.com/lovell06/Flight-Manager) uses C++.
+I use the .NET stack, PostgreSQL, Redis and RabbitMQ in [Vendora](https://github.com/lovell06/Vendora).
 
 ## Main project: Vendora
 
-[Vendora](https://github.com/lovell06/Vendora) is an online store that I have designed and built alone since August 2026. Behind its Blazor storefront, an API gateway leads to five services. In each service, the Domain project references no database, message broker or web framework.
+I've been building this online store independently since August 2026. Its Blazor storefront connects to five services through an API gateway.
+
+Each service keeps its domain logic independent of the database, message broker and web framework.
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/architecture-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
   <img src="assets/architecture-light.svg" width="100%" alt="Vendora architecture. Clients reach five services through one API gateway. Each service owns a database. Ordering calls Catalog, Inventory and Cart over HTTP. RabbitMQ carries events between services.">
 </picture>
@@ -82,6 +93,8 @@ Each decision solves one problem and creates another. Open one to see both.
 ## From one program to five services
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/evolution-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/evolution-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/evolution-dark.svg">
   <img src="assets/evolution-light.svg" width="100%" alt="Three projects in order: Flight Manager, a layered C++ program from November 2025; Fast Food Ordering, a modular monolith in .NET from May to July 2026; and Vendora, five .NET services since August 2026.">
 </picture>
@@ -92,29 +105,33 @@ Each decision solves one problem and creates another. Open one to see both.
 
 ## How I learn something new
 
-When a topic is new to me, I work through four steps. The strip below follows one topic, the outbox pattern, from my first version to Vendora.
+When a topic is new to me, I work through four steps. Here’s how I applied the outbox pattern in Vendora.
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/learning-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/learning-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/learning-dark.svg">
   <img src="assets/learning-light.svg" width="100%" alt="Four steps in a loop, shown with one example: sending events reliably. Code: write a small version by hand first; I added an outbox table to one small app. Understand: ask why it works and when it breaks; what if an event arrives twice? Build: put the answer into a real project; Vendora uses an outbox, RabbitMQ and an inbox. Improve: find what it costs, then simplify; three outbox copies became one library. Each answer raises the next question.">
 </picture>
 
 ## Team projects
 
-| Project | What I built |
-| :--- | :--- |
-| [CampusMate](https://github.com/quocthai07/campusmate), a study planner | The ASP.NET Core back-end structure, JWT registration and login, and the task module |
-| [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management) | Authentication, inventory transactions, and the Docker setup |
-| [CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE) | The Round Robin scheduler, the unit tests, and the Docker and GitHub Actions pipeline |
+- **[CampusMate](https://github.com/quocthai07/campusmate)** — I set up the ASP.NET Core backend for this study planner and built JWT registration, login and task management.
+- **[HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management)** — I implemented authentication and inventory transactions and configured Docker.
+- **[CPU Scheduling Simulator](https://github.com/belongkawaii/OperatingSystemHCMUE)** — I implemented Round Robin scheduling, wrote unit tests and set up the Docker and GitHub Actions pipeline.
 
 ## Activity
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/skyline-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/skyline-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/skyline-dark.svg">
   <img src="https://raw.githubusercontent.com/lovell06/Lovell06/output/skyline-light.svg" width="100%" alt="Contributions in the last year, drawn as one block for each day.">
 </picture>
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-dark.svg">
   <img src="https://raw.githubusercontent.com/lovell06/Lovell06/output/latest-light.svg" width="100%" alt="Latest default-branch commits by project, with dates and short commit hashes.">
 </picture>
